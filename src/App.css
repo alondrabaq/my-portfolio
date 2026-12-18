@@ -1,3 +1,129 @@
-.navbar { display: flex; gap: 1.5rem; padding: 1rem 2rem; }
-.navbar a { text-decoration: none; color: #555; }
-.navbar a.active { color: #d63384; font-weight: bold; }
+/* ---------- page container ---------- */
+.site {
+  width: min(92%, 1500px);
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--pink-50);
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- 3-column layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 160px 1fr 250px;
+  gap: 16px;
+  padding: 12px;
+}
+
+.content {
+  grid-column: 2;
+  padding: 0 16px;
+  border-left: 1px solid var(--pink-200);
+  border-right: 1px solid var(--pink-200);
+}
+/* ---------- shared button ---------- */
+.pill-btn {
+  background: linear-gradient(#d6338a, var(--pink-900));
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: relative;
+  height: 150px;
+  padding: 0 20px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background:
+    radial-gradient(circle at 50% 120%, #f78ac4 0%, transparent 60%),
+    linear-gradient(var(--pink-500), var(--pink-700));
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  color: white;
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: "Pacifico", cursive;
+  font-size: 44px;
+  text-shadow: 2px 2px 0 var(--pink-900);
+}
+
+.tagline {
+  font-style: italic;
+  margin-left: 30px;
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--pink-900);
+}
+
+.header-tab {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 40px;
+  background: var(--pink-100);
+  color: var(--pink-700);
+  font-weight: bold;
+  border-radius: 10px 10px 0 0;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1099px) {
+  .layout {
+    grid-template-columns: 180px 1fr;
+  }
+
+  .right-rail {
+    grid-column: 2;
+  }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .site {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .site-header {
+    height: auto;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 16px 48px;
+    text-align: center;
+  }
+
+  .logo-text { font-size: 34px; }
+  .tagline { margin-left: 0; }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .right-rail { grid-column: auto; }
+
+  .content {
+    padding: 0;
+    border: none;
+  }
+}
