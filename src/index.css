@@ -1,3 +1,18 @@
+:root {
+  --pink-900: #8e0f5d;
+  --pink-700: #b5157a;
+  --pink-500: #e04c9e;
+  --pink-200: #f6c6df;
+  --pink-100: #fbe4f0;
+  --pink-50: #fdf2f8;
+  --text: #4a2a3a;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; }
-main { padding: 2rem; }
+
+body {
+  margin: 0;
+  background: var(--pink-100);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
